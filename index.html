@@ -11,10 +11,10 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --gold:#c9a227;--gold-soft:#d4b45c;--gold-pale:#f0e4c3;
-  --blue:#174c78;--blue-soft:#2e6c9a;
-  --ink:#1f2933;--ink-soft:#52606d;
-  --cream:#fbf8f3;--cream-2:#f4ece0;--white:#fff;
+  --gold:#e58f72;--gold-soft:#f1b29b;--gold-pale:#f8ded4;
+  --blue:#123b4a;--blue-soft:#2c6875;
+  --ink:#17313a;--ink-soft:#60757a;
+  --cream:#fbf7f0;--cream-2:#eaf3f1;--white:#fff;
   --zalo:#0068ff;--green:#2f9e6e;
   --maxw:1200px;--radius:14px;
   --shadow-sm:0 2px 10px rgba(31,41,51,.06);
@@ -220,6 +220,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
 .fbtn:hover .f-tip{opacity:1;transform:translateX(0)}
 
 /* RESPONSIVE */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
 @media(max-width:900px){
   .nav-menu{display:none}
   .nav-cta.desktop{display:none}
@@ -256,10 +259,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
       <span class="brand-text"><b>Mon Fiori</b><span>Homestay Đà Nẵng</span></span>
     </a>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="#welcome">Trang chủ</a></li>
-      <li><a href="#branches">Hệ thống phòng</a></li>
-      <li><a href="#vision">Giới thiệu</a></li>
-      <li><a href="#reviews">Đánh giá</a></li>
+      <li><a href="#welcome">Câu chuyện</a></li>
+      <li><a href="#branches">Khu ở</a></li>
+      <li><a href="#reviews">Cảm nhận</a></li>
+      <li><a href="#reviews">Cảm nhận</a></li>
       <li><a href="#footer">Liên hệ</a></li>
     </ul>
     <a href="https://zalo.me/0888268826" target="_blank" rel="noopener" class="nav-cta desktop" data-zalo>
@@ -272,9 +275,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
 
 <!-- HERO -->
 <section class="hero" style="padding:0">
-  <div class="hero-slide active"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/7db1abb072e24875a49797434e206c6e" alt=""><div class="hero-content"><p class="sub">Homestay, Hotel and Apartments</p><h1><strong>mon fiori</strong></h1><h2>group</h2><a href="#branches" class="hero-btn">đặt phòng ngay</a></div></div>
-  <div class="hero-slide"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/b8cd07bbeaa94ab088216b9e98cf1562" alt=""><div class="hero-content"><p class="sub">Homestay, Hotel and Apartments</p><h1><strong>mon fiori</strong></h1><h2>group</h2><a href="#branches" class="hero-btn">đặt phòng ngay</a></div></div>
-  <div class="hero-slide"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/3b7c62be3b874feda1fe265837a42bca" alt=""><div class="hero-content"><p class="sub">Homestay, Hotel and Apartments</p><h1><strong>mon fiori</strong></h1><h2>group</h2><a href="#branches" class="hero-btn">đặt phòng ngay</a></div></div>
+  <div class="hero-slide active"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/7db1abb072e24875a49797434e206c6e" alt="Mon Fiori Homestay"><div class="hero-content"><p class="sub">Một góc ở riêng giữa lòng Đà Nẵng</p><h1><strong>Ở chậm.</strong></h1><h2>Sống gần hơn.</h2><a href="#branches" class="hero-btn">Tìm chỗ ở của bạn</a></div></div>
+  <div class="hero-slide"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/b8cd07bbeaa94ab088216b9e98cf1562" alt="Không gian Mon Fiori"><div class="hero-content"><p class="sub">Nắng biển, phố nhỏ, căn phòng có câu chuyện</p><h1><strong>Đà Nẵng</strong></h1><h2>the local way</h2><a href="#branches" class="hero-btn">Khám phá các khu ở</a></div></div>
+  <div class="hero-slide"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/3b7c62be3b874feda1fe265837a42bca" alt="Phòng Mon Fiori"><div class="hero-content"><p class="sub">Không chỉ là một căn phòng</p><h1><strong>Chạm vào</strong></h1><h2>nhịp sống địa phương</h2><a href="#branches" class="hero-btn">Xem phòng trống</a></div></div>
   <div class="hero-dots"><button class="active" data-slide="0"></button><button data-slide="1"></button><button data-slide="2"></button></div>
 </section>
 
@@ -283,8 +286,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
   <div class="sec-inner welcome-grid">
     <div class="welcome-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/9f26da883041482aa1eb7483822649ab" alt="Mon Fiori Homestay Da Nang"></div>
     <div class="welcome-text">
-      <span class="sec-tag">Welcome to Da Nang</span>
-      <h2>Mon Fiori<br>Chuỗi Homestay Đà Nẵng</h2>
+      <span class="sec-tag">Một nơi để trở về</span>
+      <h2>Mon Fiori<br>ở theo cách của riêng bạn</h2>
       <div class="divider"></div>
       <p>"Giữa nhịp sống sôi động của thành phố biển Đà Nẵng, Mon Fiori hiện ra như một nốt lặng đầy tinh tế, nơi chúng tôi nâng niu kỳ nghỉ của bạn bằng không gian ngập tràn hơi thở thiên nhiên và sự chăm sóc tận tâm. Không chỉ là một điểm dừng chân, mỗi căn phòng tại Mon Fiori là một câu chuyện về sự thư thái, chờ đón bạn đến để tự mình viết tiếp những kỷ niệm đẹp nhất."</p>
       <a href="#branches" class="explore-btn">Khám Phá Các Phòng</a>
@@ -299,7 +302,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
       <span class="sec-tag">Hệ thống phòng</span>
       <h2>Chọn cơ sở để xem phòng trống</h2>
       <div class="divider"></div>
-      <p>Bấm vào cơ sở để xem từng loại phòng, giá và tình trạng còn trống. Đặt phòng nhanh qua Zalo.</p>
+      <p>Mỗi khu ở có một nhịp riêng. Chọn nơi hợp với chuyến đi của bạn, xem phòng còn trống và nhắn trực tiếp cho chủ nhà.</p>
     </div>
     <div class="branch-grid" id="branchGrid">
       <article class="branch-card" data-branch="Mon Fiori Homestay - 435 Trần Hưng Đạo" data-rooms='[{"n":"COZY NEST","c":"2 người lớn, 1 trẻ em · An Hải","p":"440,000","ok":true,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/7db1abb072e24875a49797434e206c6e"},{"n":"MON HERITAGE","c":"2 người lớn, 1 trẻ em · An Hải","p":"472,000","ok":true,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/b8cd07bbeaa94ab088216b9e98cf1562"},{"n":"MON VELVET","c":"2 người lớn, 1 trẻ em · An Hải","p":"543,200","ok":false,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/3b7c62be3b874feda1fe265837a42bca"}]'>

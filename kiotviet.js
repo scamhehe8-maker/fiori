@@ -281,16 +281,37 @@
 
   function renderSite(rooms, site) {
     listEl.innerHTML = '';
-    titleEl.textContent = site;
     if (!rooms.length) {
+      titleEl.textContent = site;
       listEl.innerHTML = '<p class="room-empty">Chưa có dữ liệu phòng cho cơ sở này.</p>';
       return;
     }
-    rooms.forEach(function (r) {
+    // Phòng còn trống lên đầu, hết phòng xuống cuối — để khách thấy lựa chọn trước.
+    var sorted = rooms.slice().sort(function (a, b) {
+      return (b.avail || 0) - (a.avail || 0);
+    });
+    var free = sorted.filter(function (r) { return r.avail > 0; });
+    var sold = sorted.filter(function (r) { return !(r.avail > 0); });
+    titleEl.textContent = free.length
+      ? site + ' · còn ' + free.reduce(function (a, r) { return a + r.avail; }, 0) + ' phòng'
+      : site + ' · hết phòng';
+
+    free.forEach(function (r) {
       var w = document.createElement('div');
       w.innerHTML = roomCardHtml(r);
       listEl.appendChild(w.firstChild);
     });
+    if (sold.length) {
+      var h = document.createElement('div');
+      h.className = 'result-site';
+      h.textContent = free.length ? 'Đã kín (' + sold.length + ' hạng phòng)' : 'Tất cả ' + sold.length + ' hạng phòng đã kín';
+      listEl.appendChild(h);
+      sold.forEach(function (r) {
+        var w = document.createElement('div');
+        w.innerHTML = roomCardHtml(r);
+        listEl.appendChild(w.firstChild);
+      });
+    }
     bindBookButtons();
   }
 

@@ -127,17 +127,32 @@ section{padding:90px 24px}
 .branch-card-body .view-btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,162,39,.4)}
 .branch-card-body .view-btn:hover::before{transform:translateY(0)}
 
-/* DATE PICKER + AVAIL STATUS */
-.date-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;background:var(--cream);border:1px solid #eee;border-radius:var(--radius);padding:18px 22px;margin-bottom:28px}
-.date-field{display:flex;flex-direction:column;gap:6px}
-.date-field label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
-.date-field input[type=date]{font-family:inherit;font-size:.9rem;padding:9px 14px;border:1.5px solid #e5e5e5;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1)}
-.date-field input[type=date]:hover{border-color:var(--gold)}
-.date-field input[type=date]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-pale)}
-.avail-status{font-size:.84rem;color:var(--ink-soft);margin-left:auto;padding-bottom:10px}
+/* SEARCH FORM */
+.search-box{background:#fff;border:1px solid #eee;border-radius:var(--radius);box-shadow:var(--shadow-md);padding:22px;margin-bottom:28px;max-width:520px}
+.search-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--cream);border-radius:10px;padding:5px;margin-bottom:18px}
+.search-tabs button{background:none;border:0;font-family:inherit;font-size:.84rem;font-weight:600;color:var(--ink-soft);padding:9px 4px;border-radius:7px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .3s cubic-bezier(.16,1,.3,1)}
+.search-tabs button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search-tabs button:hover{color:var(--ink)}
+.search-tabs button.active{background:var(--gold);color:#fff;box-shadow:0 2px 10px rgba(229,143,114,.4)}
+.search-label{font-size:.78rem;color:var(--ink-soft);margin-bottom:7px;font-weight:500}
+.search-row{display:grid;grid-template-columns:104px 1fr;gap:8px;margin-bottom:14px}
+.search-row input{font-family:inherit;font-size:.9rem;padding:10px 12px;border:1.5px solid #e5e5e5;border-radius:9px;background:#fff;color:var(--ink);width:100%;transition:all .3s cubic-bezier(.16,1,.3,1)}
+.search-row input:hover{border-color:var(--gold)}
+.search-row input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-pale)}
+.search-count{background:var(--gold-pale);color:var(--gold);text-align:center;font-size:.86rem;font-weight:600;padding:9px;border-radius:9px;margin-bottom:16px}
+.stepper-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.stepper{display:flex;align-items:center;border:1.5px solid #e5e5e5;border-radius:9px;overflow:hidden}
+.stepper button{background:#fff;border:0;width:36px;height:36px;font-size:1.1rem;color:var(--ink-soft);cursor:pointer;transition:all .25s}
+.stepper button:hover:not(:disabled){background:var(--cream);color:var(--ink)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed}
+.stepper span{min-width:42px;text-align:center;font-size:.92rem;font-weight:600}
+.search-btn{width:100%;border:0;background:var(--gold);color:#fff;font-family:inherit;font-size:.95rem;font-weight:600;padding:13px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.search-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.search-btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(229,143,114,.4)}
+.search-btn:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+.avail-status{font-size:.86rem;color:var(--ink-soft);margin:0 0 18px}
 .avail-status.ok{color:var(--green)}
 .avail-status.warn{color:#c2683a}
-.avail-status.loading{color:var(--ink-soft)}
 .room-empty{text-align:center;color:var(--ink-soft);padding:32px 0;font-size:.92rem}
 .room-site{font-size:.78rem;color:var(--ink-soft);letter-spacing:.3px}
 .room-price .price-unit{font-size:.75rem;font-weight:400;color:var(--ink-soft)}
@@ -146,6 +161,8 @@ section{padding:90px 24px}
 .room-avail.unknown{color:#c2683a}
 .room-count.has-rooms{background:var(--green);color:#fff}
 .room-card-img--none{background:var(--cream-2)}
+.result-site{font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid #eee}
+.result-site:first-child{margin-top:0}
 
 /* ROOMS PANEL */
 .rooms-panel{display:none;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:32px;margin-top:32px;border:1px solid #eee;animation:panelSlide .6s cubic-bezier(.16,1,.3,1)}
@@ -324,11 +341,35 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
       <div class="divider"></div>
       <p>Mỗi khu ở có một nhịp riêng. Chọn nơi hợp với chuyến đi của bạn, xem phòng còn trống và nhắn trực tiếp cho chủ nhà.</p>
     </div>
-    <div class="date-bar">
-      <div class="date-field"><label for="checkIn">Nhận phòng</label><input type="date" id="checkIn"></div>
-      <div class="date-field"><label for="checkOut">Trả phòng</label><input type="date" id="checkOut"></div>
-      <p class="avail-status" id="availStatus">Đang tải phòng trống…</p>
-    </div>
+    <form class="search-box" id="searchForm">
+      <div class="search-tabs" role="tablist">
+        <button type="button" role="tab" data-mode="hour" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Giờ</button>
+        <button type="button" role="tab" data-mode="day" aria-selected="true" class="active"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Ngày</button>
+        <button type="button" role="tab" data-mode="night" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Đêm</button>
+        <button type="button" role="tab" data-mode="month" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 2h12v6l-6 5-6-5z"/><path d="M6 13h12v6l-6 3-6-3z"/></svg>Buổi</button>
+      </div>
+      <p class="search-label">Nhận phòng</p>
+      <div class="search-row">
+        <input type="time" id="inTime" value="14:00" aria-label="Giờ nhận phòng">
+        <input type="date" id="checkIn" aria-label="Ngày nhận phòng">
+      </div>
+      <p class="search-label">Trả phòng</p>
+      <div class="search-row">
+        <input type="time" id="outTime" value="12:00" aria-label="Giờ trả phòng">
+        <input type="date" id="checkOut" aria-label="Ngày trả phòng">
+      </div>
+      <p class="search-count" id="nightCount">1 đêm</p>
+      <div class="stepper-row">
+        <span class="search-label" style="margin:0">Người lớn</span>
+        <div class="stepper"><button type="button" data-step="adult" data-delta="-1" aria-label="Bớt người lớn">−</button><span id="adultVal">2</span><button type="button" data-step="adult" data-delta="1" aria-label="Thêm người lớn">+</button></div>
+      </div>
+      <div class="stepper-row">
+        <span class="search-label" style="margin:0">Trẻ em</span>
+        <div class="stepper"><button type="button" data-step="child" data-delta="-1" aria-label="Bớt trẻ em">−</button><span id="childVal">0</span><button type="button" data-step="child" data-delta="1" aria-label="Thêm trẻ em">+</button></div>
+      </div>
+      <button type="submit" class="search-btn" id="searchBtn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Tìm phòng</button>
+    </form>
+    <p class="avail-status" id="availStatus">Chọn ngày và bấm Tìm phòng.</p>
     <div class="branch-grid" id="branchGrid">
       <article class="branch-card" data-branch-id="899" data-site="435 Trần Hưng Đạo" data-branch="Mon Fiori Homestay - 435 Trần Hưng Đạo">
         <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/7db1abb072e24875a49797434e206c6e" alt="Mon Fiori Homestay - 435 Trần Hưng Đạo" loading="lazy"><span class="room-count">3 hạng phòng</span></div>

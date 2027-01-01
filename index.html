@@ -127,6 +127,26 @@ section{padding:90px 24px}
 .branch-card-body .view-btn:hover{color:#fff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,162,39,.4)}
 .branch-card-body .view-btn:hover::before{transform:translateY(0)}
 
+/* DATE PICKER + AVAIL STATUS */
+.date-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;background:var(--cream);border:1px solid #eee;border-radius:var(--radius);padding:18px 22px;margin-bottom:28px}
+.date-field{display:flex;flex-direction:column;gap:6px}
+.date-field label{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.date-field input[type=date]{font-family:inherit;font-size:.9rem;padding:9px 14px;border:1.5px solid #e5e5e5;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1)}
+.date-field input[type=date]:hover{border-color:var(--gold)}
+.date-field input[type=date]:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-pale)}
+.avail-status{font-size:.84rem;color:var(--ink-soft);margin-left:auto;padding-bottom:10px}
+.avail-status.ok{color:var(--green)}
+.avail-status.warn{color:#c2683a}
+.avail-status.loading{color:var(--ink-soft)}
+.room-empty{text-align:center;color:var(--ink-soft);padding:32px 0;font-size:.92rem}
+.room-site{font-size:.78rem;color:var(--ink-soft);letter-spacing:.3px}
+.room-price .price-unit{font-size:.75rem;font-weight:400;color:var(--ink-soft)}
+.room-avail.in{color:var(--green)}
+.room-avail.out{color:#9aa5a8}
+.room-avail.unknown{color:#c2683a}
+.room-count.has-rooms{background:var(--green);color:#fff}
+.room-card-img--none{background:var(--cream-2)}
+
 /* ROOMS PANEL */
 .rooms-panel{display:none;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:32px;margin-top:32px;border:1px solid #eee;animation:panelSlide .6s cubic-bezier(.16,1,.3,1)}
 .rooms-panel.open{display:block}
@@ -304,82 +324,63 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
       <div class="divider"></div>
       <p>Mỗi khu ở có một nhịp riêng. Chọn nơi hợp với chuyến đi của bạn, xem phòng còn trống và nhắn trực tiếp cho chủ nhà.</p>
     </div>
+    <div class="date-bar">
+      <div class="date-field"><label for="checkIn">Nhận phòng</label><input type="date" id="checkIn"></div>
+      <div class="date-field"><label for="checkOut">Trả phòng</label><input type="date" id="checkOut"></div>
+      <p class="avail-status" id="availStatus">Đang tải phòng trống…</p>
+    </div>
     <div class="branch-grid" id="branchGrid">
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 435 Trần Hưng Đạo" data-rooms='[{"n":"COZY NEST","c":"2 người lớn, 1 trẻ em · An Hải","p":"440,000","ok":true,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/7db1abb072e24875a49797434e206c6e"},{"n":"MON HERITAGE","c":"2 người lớn, 1 trẻ em · An Hải","p":"472,000","ok":true,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/b8cd07bbeaa94ab088216b9e98cf1562"},{"n":"MON VELVET","c":"2 người lớn, 1 trẻ em · An Hải","p":"543,200","ok":false,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/3b7c62be3b874feda1fe265837a42bca"}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/df_result-300x300.webp" alt=""><span class="room-count">3 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 435 Trần Hưng Đạo</h3><p class="addr">Phường An Hải, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="899" data-site="435 Trần Hưng Đạo" data-branch="Mon Fiori Homestay - 435 Trần Hưng Đạo">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/7db1abb072e24875a49797434e206c6e" alt="Mon Fiori Homestay - 435 Trần Hưng Đạo" loading="lazy"><span class="room-count">3 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 435 Trần Hưng Đạo</h3><p class="addr">An Hải, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 09 Hoàng Bích Sơn" data-rooms='[{"n":"BOHO ROOM","c":"2 người lớn, 1 trẻ em · Sơn Trà","p":"392,000","ok":true,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/9f26da883041482aa1eb7483822649ab"},{"n":"MEMORIES ROOM","c":"2 người lớn, 1 trẻ em · Sơn Trà","p":"472,000","ok":true,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/3d72b0a3ea5747bebf266cc86f73581e"},{"n":"FIORI+ ROOM","c":"2 người lớn, 1 trẻ em · Sơn Trà","p":"535,200","ok":false,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/3674c58b5ce54240ace64e7c2d4d48b2"}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/eas_result-300x300.webp" alt=""><span class="room-count">3 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 09 Hoàng Bích Sơn</h3><p class="addr">Khu Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15819" data-site="18A Nguyễn Xuân Nhĩ" data-branch="Mon Fiori Homestay - 18A Nguyễn Xuân Nhĩ">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/9e1ac3cc668945c1a2f526f94646e22e" alt="Mon Fiori Homestay - 18A Nguyễn Xuân Nhĩ" loading="lazy"><span class="room-count">2 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 18A Nguyễn Xuân Nhĩ</h3><p class="addr">Hòa Cường, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 32 Thạch Lam" data-rooms='[{"n":"MUSE ROOM","c":"2 người lớn, 1 trẻ em","p":"472,000","ok":true,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/57329e60bbe440739edba0b36f1f204e"},{"n":"KAI SEA ROOM","c":"2 người lớn, 1 trẻ em","p":"472,000","ok":false,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/27f96867308842e883b490e919b00df5"},{"n":"BƠ YANG STUDIO","c":"2 người lớn, 1 trẻ em","p":"472,000","ok":false,"img":"https://cdn-hotel.kiotviet.vn/monfiorigroup/fdb226985013446fb96844d1ab770c8f"}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/xzvch-300x300.webp" alt=""><span class="room-count">3 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 32 Thạch Lam</h3><p class="addr">Gần biển Mỹ Khê, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15818" data-site="42 Hà Thị Thân" data-branch="Mon Fiori Homestay - 42 Hà Thị Thân">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/b5a47bbc1e5e4e68a6cdd55335c3d19f" alt="Mon Fiori Homestay - 42 Hà Thị Thân" loading="lazy"><span class="room-count">2 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 42 Hà Thị Thân</h3><p class="addr">An Hải, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 72 Nguyễn Trọng Nghĩa" data-rooms='[{"n":"SUNNY ROOM","c":"2 người lớn","p":"392,000","ok":true},{"n":"MOON ROOM","c":"2 người lớn","p":"440,000","ok":true},{"n":"STAR ROOM","c":"2 người lớn","p":"472,000","ok":true},{"n":"SKY ROOM","c":"2 người lớn","p":"504,000","ok":false},{"n":"SEA ROOM","c":"2 người lớn","p":"504,000","ok":true},{"n":"GARDEN ROOM","c":"2 người lớn","p":"472,000","ok":true},{"n":"CITY ROOM","c":"2 người lớn","p":"440,000","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/a_result-6-300x300.webp" alt=""><span class="room-count">7 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 72 Nguyễn Trọng Nghĩa</h3><p class="addr">Quận Hải Châu, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15818" data-site="3/29 Hà Thị Thân" data-branch="Mon Fiori Homestay - 3/29 Hà Thị Thân">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/0349fb4c3685468babbf4b8cf4d4b5b9" alt="Mon Fiori Homestay - 3/29 Hà Thị Thân" loading="lazy"><span class="room-count">3 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 3/29 Hà Thị Thân</h3><p class="addr">An Hải, Đà Nẵng · từ 1.050.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 80 Lê Thước" data-rooms='[{"n":"DELUXE ROOM","c":"2 người lớn","p":"440,000","ok":true},{"n":"SUPERIOR ROOM","c":"2 người lớn","p":"472,000","ok":true},{"n":"FAMILY ROOM","c":"3 người","p":"535,200","ok":true},{"n":"STUDIO","c":"2 người lớn","p":"504,000","ok":false},{"n":"PENTHOUSE","c":"2 người lớn","p":"600,000","ok":true}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/qq-300x300.webp" alt=""><span class="room-count">5 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 80 Lê Thước</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15817" data-site="57 Nguyễn Công Sáu" data-branch="Mon Fiori Living - 57 Nguyễn Công Sáu">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/f0e36c03f11c4915a7d2bd9dc34e1a9a" alt="Mon Fiori Living - 57 Nguyễn Công Sáu" loading="lazy"><span class="room-count">23 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Living - 57 Nguyễn Công Sáu</h3><p class="addr">An Hải, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 30 Trần Thánh Tông" data-rooms='[{"n":"STANDARD","c":"2 người lớn","p":"392,000","ok":true},{"n":"DELUXE","c":"2 người lớn","p":"440,000","ok":true},{"n":"SUITE","c":"2 người lớn","p":"504,000","ok":true},{"n":"FAMILY","c":"4 người","p":"560,000","ok":false},{"n":"PREMIUM","c":"2 người lớn","p":"472,000","ok":true}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/df_result-300x300.webp" alt=""><span class="room-count">5 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 30 Trần Thánh Tông</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="11819" data-site="32 Đinh Thị Hòa" data-branch="Bơ Yang Homestay - 32 Đinh Thị Hòa">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/4531c766ed284ec1bcbbd8b5ff95a9c2" alt="Bơ Yang Homestay - 32 Đinh Thị Hòa" loading="lazy"><span class="room-count">7 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Bơ Yang Homestay - 32 Đinh Thị Hòa</h3><p class="addr">Ngũ Hành Sơn, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 107A Lê Hữu Trác" data-rooms='[{"n":"ROOM A1","c":"2 người lớn","p":"392,000","ok":true},{"n":"ROOM A2","c":"2 người lớn","p":"440,000","ok":true},{"n":"ROOM B1","c":"2 người lớn","p":"472,000","ok":true},{"n":"ROOM B2","c":"2 người lớn","p":"472,000","ok":false},{"n":"ROOM C1","c":"3 người","p":"535,200","ok":true},{"n":"ROOM C2","c":"3 người","p":"535,200","ok":true},{"n":"ROOM D1","c":"2 người lớn","p":"504,000","ok":true}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/eas_result-300x300.webp" alt=""><span class="room-count">7 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 107A Lê Hữu Trác</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15815" data-site="03 Morrison" data-branch="Mon Fiori Homestay - 03 Morrison">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/f450e747172d4b17a6e7563c0ba51f09" alt="Mon Fiori Homestay - 03 Morrison" loading="lazy"><span class="room-count">5 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 03 Morrison</h3><p class="addr">An Hải, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 18A Nguyễn Xuân Nhĩ" data-rooms='[{"n":"ECONOMY","c":"2 người lớn","p":"360,000","ok":true},{"n":"STANDARD","c":"2 người lớn","p":"408,000","ok":true}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/xzvch-300x300.webp" alt=""><span class="room-count">2 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 18A Nguyễn Xuân Nhĩ</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15815" data-site="213 Chính Hữu" data-branch="Mon Fiori Homestay - 213 Chính Hữu">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/e371205dd6194f3cbd262493eb69bd2e" alt="Mon Fiori Homestay - 213 Chính Hữu" loading="lazy"><span class="room-count">3 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 213 Chính Hữu</h3><p class="addr">An Hải, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 213 Chính Hữu" data-rooms='[{"n":"TWIN ROOM","c":"2 người lớn","p":"440,000","ok":true},{"n":"DOUBLE ROOM","c":"2 người lớn","p":"472,000","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/a_result-6-300x300.webp" alt=""><span class="room-count">2 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 213 Chính Hữu</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15822" data-site="72 Nguyễn Trọng Nghĩa" data-branch="Mon Fiori Homestay - 72 Nguyễn Trọng Nghĩa">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/86bde46dce0b417a9fb4c037f5e3aefd" alt="Mon Fiori Homestay - 72 Nguyễn Trọng Nghĩa" loading="lazy"><span class="room-count">7 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 72 Nguyễn Trọng Nghĩa</h3><p class="addr">Sơn Trà, Đà Nẵng · từ 599.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 42 Hà Thị Thân" data-rooms='[{"n":"GARDEN VIEW","c":"2 người lớn","p":"440,000","ok":true},{"n":"CITY VIEW","c":"2 người lớn","p":"472,000","ok":true}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/qq-300x300.webp" alt=""><span class="room-count">2 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 42 Hà Thị Thân</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15816" data-site="98 Trần Nhân Tông" data-branch="Mon Fiori Homestay - 98 Trần Nhân Tông">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/73942d53a96b4364b3c9aed93f8d6429" alt="Mon Fiori Homestay - 98 Trần Nhân Tông" loading="lazy"><span class="room-count">7 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 98 Trần Nhân Tông</h3><p class="addr">Hải Châu, Đà Nẵng · từ 569.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - k3/29 Hà Thị Thân" data-rooms='[{"n":"COZY ROOM","c":"2 người lớn","p":"392,000","ok":true},{"n":"COMFORT ROOM","c":"2 người lớn","p":"440,000","ok":true},{"n":"SUPERIOR ROOM","c":"2 người lớn","p":"472,000","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/df_result-300x300.webp" alt=""><span class="room-count">3 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - k3/29 Hà Thị Thân</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15821" data-site="107A Lê Hữu Trác" data-branch="Mon Fiori Homestay - 107A Lê Hữu Trác">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/676b3903ee8f4089ae532bcf90ba8c93" alt="Mon Fiori Homestay - 107A Lê Hữu Trác" loading="lazy"><span class="room-count">8 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 107A Lê Hữu Trác</h3><p class="addr">An Hải, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Mon Fiori Homestay - 03 Morison" data-rooms='[{"n":"MORISON A","c":"2 người lớn","p":"440,000","ok":true},{"n":"MORISON B","c":"2 người lớn","p":"472,000","ok":true},{"n":"MORISON C","c":"2 người lớn","p":"472,000","ok":true},{"n":"MORISON D","c":"3 người","p":"535,200","ok":false},{"n":"MORISON E","c":"2 người lớn","p":"504,000","ok":true}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/eas_result-300x300.webp" alt=""><span class="room-count">5 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mon Fiori Homestay - 03 Morison</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="15816" data-site="30 Trần Thánh Tông" data-branch="Mon Fiori Homestay - 30 Trần Thánh Tông">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/7b6d810e09da4a81adcd02c281beffc7" alt="Mon Fiori Homestay - 30 Trần Thánh Tông" loading="lazy"><span class="room-count">4 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 30 Trần Thánh Tông</h3><p class="addr">An Hải, Đà Nẵng · từ 739.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
-      <article class="branch-card" data-branch="Gonee Homestay - 77 Trần Đức Thông" data-rooms='[{"n":"MY PRINCESS","c":"2 người lớn","p":"472,000","ok":false},{"n":"GON OASIS","c":"2 người lớn","p":"472,000","ok":false},{"n":"GON HEALING","c":"2 người lớn","p":"472,000","ok":false},{"n":"BLACK GON","c":"2 người lớn","p":"472,000","ok":false},{"n":"ĐẠI LỘ ĐÔNG TÂY","c":"2 người lớn","p":"472,000","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/xzvch-300x300.webp" alt=""><span class="room-count">5 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Gonee Homestay - 77 Trần Đức Thông</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
-      </article>
-      <article class="branch-card" data-branch="Rose Sì Homestay - 97 Ngô Quang Huy" data-rooms='[{"n":"MODERN LÍA","c":"2 người lớn","p":"535,200","ok":true},{"n":"BƠ SÌ","c":"2 người lớn","p":"535,200","ok":true},{"n":"JAPANDI","c":"2 người lớn","p":"472,000","ok":false},{"n":"THE MOON","c":"2 người lớn","p":"392,000","ok":false},{"n":"THE STAR","c":"2 người lớn","p":"392,000","ok":false},{"n":"THE SUN","c":"2 người lớn","p":"392,000","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/a_result-6-300x300.webp" alt=""><span class="room-count">6 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Rose Sì Homestay - 97 Ngô Quang Huy</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
-      </article>
-      <article class="branch-card" data-branch="Bơ Yang Homestay - Lô 32 Đinh Thị Hòa" data-rooms='[{"n":"KAI SEA ROOM","c":"2 người lớn","p":"472,000","ok":false},{"n":"MUSE ROOM","c":"2 người lớn","p":"472,000","ok":true},{"n":"BƠ YANG STUDIO","c":"2 người lớn","p":"472,000","ok":false},{"n":"SUNSET ROOM","c":"2 người lớn","p":"504,000","ok":true},{"n":"OCEAN ROOM","c":"2 người lớn","p":"504,000","ok":true},{"n":"BEACH ROOM","c":"2 người lớn","p":"472,000","ok":true}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/qq-300x300.webp" alt=""><span class="room-count">6 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Bơ Yang Homestay - Lô 32 Đinh Thị Hòa</h3><p class="addr">Quận Ngũ Hành Sơn, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
-      </article>
-      <article class="branch-card" data-branch="Healing Nest Homestay - 55 Nguyễn Đình" data-rooms='[{"n":"NEST A","c":"2 người lớn","p":"440,000","ok":true},{"n":"NEST B","c":"2 người lớn","p":"472,000","ok":true},{"n":"NEST C","c":"2 người lớn","p":"472,000","ok":true},{"n":"NEST D","c":"3 người","p":"535,200","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/df_result-300x300.webp" alt=""><span class="room-count">4 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Healing Nest Homestay - 55 Nguyễn Đình</h3><p class="addr">Quận Hải Châu, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
-      </article>
-      <article class="branch-card" data-branch="Mộc House - k39/2/6 Võ Văn Kiệt" data-rooms='[{"n":"MỘC A","c":"2 người lớn","p":"440,000","ok":true},{"n":"MỘC B","c":"2 người lớn","p":"472,000","ok":true},{"n":"MỘC C","c":"3 người","p":"535,200","ok":true},{"n":"MỘC D","c":"2 người lớn","p":"504,000","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/qq-300x300.webp" alt=""><span class="room-count">4 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Mộc House - k39/2/6 Võ Văn Kiệt</h3><p class="addr">Quận Hải Châu, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
-      </article>
-      <article class="branch-card" data-branch="Pi Haven Homestay - 227/5 Nguyễn Văn Thoại" data-rooms='[{"n":"HAVEN A","c":"2 người lớn","p":"440,000","ok":true},{"n":"HAVEN B","c":"2 người lớn","p":"472,000","ok":true},{"n":"HAVEN C","c":"3 người","p":"535,200","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/05/eas_result-300x300.webp" alt=""><span class="room-count">3 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Pi Haven Homestay - 227/5 Nguyễn Văn Thoại</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
-      </article>
-      <article class="branch-card" data-branch="Pi Haven Homestay - 76/10 Hà Bổng" data-rooms='[{"n":"PI A","c":"2 người lớn","p":"440,000","ok":true},{"n":"PI B","c":"2 người lớn","p":"472,000","ok":true},{"n":"PI C","c":"2 người lớn","p":"472,000","ok":true},{"n":"PI D","c":"3 người","p":"535,200","ok":false}]'>
-        <div class="branch-card-img"><img src="https://monfiorigroup.vn/wp-content/uploads/2026/06/xzvch-300x300.webp" alt=""><span class="room-count">4 Loại phòng</span></div>
-        <div class="branch-card-body"><h3>Pi Haven Homestay - 76/10 Hà Bổng</h3><p class="addr">Quận Sơn Trà, Đà Nẵng</p><span class="view-btn">Xem phòng</span></div>
+      <article class="branch-card" data-branch-id="11819" data-site="09 Hoàng Bích Sơn" data-branch="Mon Fiori Homestay - 09 Hoàng Bích Sơn">
+        <div class="branch-card-img"><img src="https://cdn-hotel.kiotviet.vn/monfiorigroup/fdb226985013446fb96844d1ab770c8f" alt="Mon Fiori Homestay - 09 Hoàng Bích Sơn" loading="lazy"><span class="room-count">3 hạng phòng</span></div>
+        <div class="branch-card-body"><h3>Mon Fiori Homestay - 09 Hoàng Bích Sơn</h3><p class="addr">Sơn Trà, Đà Nẵng · từ 599.000đ/đêm</p><span class="view-btn">Xem phòng</span></div>
       </article>
     </div>
     <div class="rooms-panel" id="roomsPanel">
@@ -456,41 +457,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
   function go(i){slides[cur].classList.remove('active');dots[cur].classList.remove('active');cur=i;slides[cur].classList.add('active');dots[cur].classList.add('active')}
   dots.forEach(function(d){d.addEventListener('click',function(){go(+d.dataset.slide)})});
   setInterval(function(){go((cur+1)%slides.length)},5000);
-  // Branch cards
-  var panel=document.getElementById('roomsPanel'),title=document.getElementById('panelTitle'),list=document.getElementById('roomList');
-  document.getElementById('closePanel').addEventListener('click',function(){panel.classList.remove('open')});
-  document.querySelectorAll('.branch-card').forEach(function(card){
-    card.addEventListener('click',function(){
-      var name=card.dataset.branch;
-      var rooms=[];try{rooms=JSON.parse(card.dataset.rooms)}catch(e){}
-      title.textContent=name;
-      list.innerHTML='';
-      if(!rooms.length){list.innerHTML='<p style="text-align:center;color:var(--ink-soft)">Chưa có dữ liệu phòng.</p>';panel.classList.add('open');return}
-      rooms.forEach(function(r){
-        var art=document.createElement('div');art.className='room-card';
-        var imgHtml=r.img?'<div class="room-card-img"><img src="'+r.img+'" alt="'+r.n+'" loading="lazy"><div class="img-overlay"><span><img src="'+r.img+'" alt=""></span><span><img src="'+r.img+'" alt=""></span><span><img src="'+r.img+'" alt=""></span></div></div>':'<div class="room-card-img" style="background:var(--cream-2)"></div>';
-        var priceHtml=r.p?'<div class="room-price">'+r.p.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' <span class="info-icon">i</span></div>':'';
-        var availHtml=r.ok?'<div class="room-avail">Còn 1 phòng trống</div><a class="room-book-btn" href="#" data-room="'+r.n+'" data-branch="'+name+'">Chọn</a>':'<div class="room-avail sold-out">Hết phòng</div><span class="room-sold-out">Hết phòng</span>';
-        art.innerHTML=imgHtml+'<div class="room-card-info"><h4>'+r.n+' - '+name+'</h4><div class="room-capacity"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> '+r.c+' <span class="info-icon" style="display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink-soft);border-radius:50%;text-align:center;line-height:12px;font-size:.65rem;color:var(--ink-soft);cursor:help">i</span></div><p class="room-desc">Chưa có mô tả</p><a class="room-detail-link" href="#">Chi tiết →</a></div><div class="room-card-right">'+priceHtml+availHtml+'</div>';
-        list.appendChild(art);
-      });
-      panel.classList.add('open');
-      setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'center'})},100);
-    });
-  });
-  // Room book buttons
-  document.addEventListener('click',function(e){
-    var btn=e.target.closest('.room-book-btn');
-    if(!btn){return}
-    e.preventDefault();
-    var room=btn.dataset.room,branch=btn.dataset.branch;
-    var price=btn.closest('.room-card').querySelector('.room-price')?.textContent?.trim()||'';
-    var msg='Chào Mon Fiori! Mình muốn đặt phòng '+room+' tại '+branch+'. Giá tham khảo: '+price+'. Nhờ chủ nhà kiểm tra phòng trống và hỗ trợ đặt giúp ạ.';
-    window.open('https://zalo.me/'+ZALO+'?text='+encodeURIComponent(msg),'_blank','noopener');
-  });
+  // Branch cards + rooms panel: xem kiotviet.js
+  document.getElementById('closePanel').addEventListener('click',function(){document.getElementById('roomsPanel').classList.remove('open')});
   // All zalo buttons
   document.querySelectorAll('[data-zalo]').forEach(function(a){
-    if(a.classList.contains('room-book-btn'))return;
     a.addEventListener('click',function(e){
       if(a.getAttribute('href').includes('zalo.me')){
         e.preventDefault();
@@ -500,5 +470,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
   });
 })();
 </script>
+<script src="kiotviet.js"></script>
 </body>
 </html>

@@ -68,6 +68,32 @@
     return s.replace(/\s*\/\s*/g, '/').replace(/\s+/g, '');
   }
 
+  // Album ảnh chụp thật do chủ nhà cung cấp, đặt trong thư mục rooms/<tên album>/.
+  // Khớp theo tên hạng phòng đã chuẩn hoá (bỏ dấu, khoảng trắng) vì KiotViet đặt tên
+  // không đồng nhất ("Mon La Maison" vs "MON LA MAISON ROOM").
+  var ALBUMS = { 'la-maison': 19, onyx: 10 };
+
+  function nameKey(s) {
+    return String(s || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/đ/g, 'd')
+      .replace(/[^a-z0-9]+/g, '');
+  }
+
+  function albumOf(roomTitle) {
+    var t = nameKey(roomTitle);
+    var folder = Object.keys(ALBUMS).find(function (k) {
+      return t.indexOf(nameKey(k)) >= 0;
+    });
+    if (!folder) return [];
+    var out = [];
+    for (var i = 1; i <= ALBUMS[folder]; i++) {
+      out.push('rooms/' + folder + '/' + String(i).padStart(2, '0') + '.jpg');
+    }
+    return out;
+  }
+
   function findSite(branchId, site) {
     for (var i = 0; i < BRANCHES.length; i++) {
       var b = BRANCHES[i];
@@ -104,7 +130,8 @@
           child: rc.roomClassAttribute ? rc.roomClassAttribute.standardChildren : null,
           maxAdult: rc.roomClassAttribute ? rc.roomClassAttribute.maxAdult : null,
           maxChild: rc.roomClassAttribute ? rc.roomClassAttribute.maxChildren : null,
-          img: rc.productImages && rc.productImages.length ? rc.productImages[0].image : ''
+          img: rc.productImages && rc.productImages.length ? rc.productImages[0].image : '',
+          images: albumOf(parts.title)
         });
       });
       return out;
@@ -220,9 +247,10 @@
     else if (r.avail > 0) { availTxt = 'Còn ' + r.avail + ' phòng'; availCls = 'in'; }
     else { availTxt = 'Hết phòng'; availCls = 'out'; }
 
-    return '<div class="room-card" data-site="' + esc(r.site) + '" data-title="' + esc(r.title) + '">' +
+    return '<div class="room-card" data-site="' + esc(r.site) + '" data-title="' + esc(r.title) + '" data-idx="' + r._i + '" role="button" tabindex="0">' +
       (r.img
-        ? '<div class="room-card-img"><img src="' + esc(r.img) + '" alt="' + esc(r.title) + '" loading="lazy"></div>'
+        ? '<div class="room-card-img"><img src="' + esc(r.img) + '" alt="' + esc(r.title) + '" loading="lazy">' +
+          (r.images && r.images.length > 1 ? '<span class="img-count">' + r.images.length + ' ảnh</span>' : '') + '</div>'
         : '<div class="room-card-img room-card-img--none"></div>') +
       '<div class="room-card-info">' +
         '<h4>' + esc(r.title) + '</h4>' +
@@ -238,10 +266,95 @@
       '</div></div>';
   }
 
+  // ---------- Khung xem phòng ----------
+  var modal = document.getElementById('roomModal');
+  var shown = [];          // các phòng đang hiển thị, để lấy lại theo data-idx
+  var mSlide = 0;
+  var mRoom = null;        // phòng đang mở trong khung
+
+  function zaloUrl(r) {
+    var rr = range();
+    var msg = 'Chào Mon Fiori! Mình muốn đặt phòng ' + r.title + ' tại ' + r.site +
+      '. Nhận ' + rr.t1 + ' ' + rr.d1 + ' - trả ' + rr.t2 + ' ' + rr.d2 +
+      '. ' + guests.adult + ' người lớn' + (guests.child ? ', ' + guests.child + ' trẻ em' : '') + '.' +
+      ' Nhờ chủ nhà kiểm tra phòng trống và hỗ trợ đặt giúp ạ.';
+    return 'https://zalo.me/' + ZALO + '?text=' + encodeURIComponent(msg);
+  }
+
+  function paintSlide(r) {
+    var imgs = r.images && r.images.length ? r.images : (r.img ? [r.img] : []);
+    var box = document.getElementById('modalImg');
+    if (!imgs.length) { box.innerHTML = ''; return; }
+    var total = imgs.length;
+    var src = imgs[mSlide];
+    box.innerHTML =
+      '<img src="' + esc(src) + '" alt="' + esc(r.title) + '">' +
+      (total > 1
+        ? '<button class="m-nav m-prev" data-dir="-1" aria-label="Ảnh trước">‹</button>' +
+          '<button class="m-nav m-next" data-dir="1" aria-label="Ảnh sau">›</button>' +
+          '<span class="m-count">' + (mSlide + 1) + ' / ' + total + '</span>'
+        : '');
+    box.querySelectorAll('.m-nav').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        mSlide = (mSlide + Number(b.dataset.dir) + total) % total;
+        paintSlide(r);
+      });
+    });
+  }
+
+  function openModal(r) {
+    if (!modal || !r) return;
+    mSlide = 0;
+    mRoom = r;
+    var rr = range();
+    var cap = [];
+    if (r.adult) cap.push(r.adult + ' người lớn');
+    if (r.child) cap.push(r.child + ' trẻ em');
+    document.getElementById('modalSite').textContent = r.site;
+    document.getElementById('modalTitle').textContent = r.title;
+    document.getElementById('modalCap').textContent = cap.join(', ');
+    var p = priceOf(r);
+    document.getElementById('modalPrice').innerHTML = p.v
+      ? fmtPrice(p.v) + ' <span class="price-unit">' + p.unit + '</span>' : '';
+    var av = document.getElementById('modalAvail');
+    if (r.avail === null) { av.textContent = 'Chưa xác nhận'; av.className = 'room-modal-avail unknown'; }
+    else if (r.avail > 0) { av.textContent = 'Còn ' + r.avail + ' phòng'; av.className = 'room-modal-avail in'; }
+    else { av.textContent = 'Hết phòng'; av.className = 'room-modal-avail out'; }
+    document.getElementById('modalDates').textContent =
+      'Nhận ' + rr.t1 + ' ' + rr.d1 + ' · Trả ' + rr.t2 + ' ' + rr.d2 +
+      ' · ' + guests.adult + ' người lớn' + (guests.child ? ', ' + guests.child + ' trẻ em' : '');
+    document.getElementById('modalZalo').href = zaloUrl(r);
+    paintSlide(r);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modalClose').focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    mRoom = null;
+    document.body.style.overflow = '';
+  }
+
   function bindBookButtons() {
+    listEl.querySelectorAll('.room-card').forEach(function (card) {
+      var r = shown[Number(card.dataset.idx)];
+      // Bấm cả thẻ (trừ nút Đặt phòng) → mở khung xem phòng
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.room-book-btn')) return;
+        openModal(r);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(r); }
+      });
+    });
+
     listEl.querySelectorAll('.room-book-btn').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
+        e.stopPropagation();
         var card = btn.closest('.room-card');
         var rr = range();
         var msg = 'Chào Mon Fiori! Mình muốn đặt phòng ' + card.dataset.title +
@@ -254,9 +367,17 @@
     });
   }
 
+  function appendCard(r) {
+    r._i = shown.push(r) - 1;          // chỉ số để khung xem phòng lấy lại đúng dữ liệu
+    var w = document.createElement('div');
+    w.innerHTML = roomCardHtml(r);
+    listEl.appendChild(w.firstChild);
+  }
+
   function renderSearch(rooms) {
     var ok = rooms.filter(function (x) { return x.avail > 0; });
     listEl.innerHTML = '';
+    shown = [];
     if (!ok.length) {
       titleEl.textContent = 'Không có phòng phù hợp';
       listEl.innerHTML = '<p class="room-empty">Không còn phòng trống đúng yêu cầu. Thử đổi ngày hoặc nhắn Zalo để chủ nhà tư vấn.</p>';
@@ -270,17 +391,14 @@
       h.className = 'result-site';
       h.textContent = site;
       listEl.appendChild(h);
-      bySite[site].forEach(function (r) {
-        var w = document.createElement('div');
-        w.innerHTML = roomCardHtml(r);
-        listEl.appendChild(w.firstChild);
-      });
+      bySite[site].forEach(appendCard);
     });
     bindBookButtons();
   }
 
   function renderSite(rooms, site) {
     listEl.innerHTML = '';
+    shown = [];
     if (!rooms.length) {
       titleEl.textContent = site;
       listEl.innerHTML = '<p class="room-empty">Chưa có dữ liệu phòng cho cơ sở này.</p>';
@@ -296,21 +414,13 @@
       ? site + ' · còn ' + free.reduce(function (a, r) { return a + r.avail; }, 0) + ' phòng'
       : site + ' · hết phòng';
 
-    free.forEach(function (r) {
-      var w = document.createElement('div');
-      w.innerHTML = roomCardHtml(r);
-      listEl.appendChild(w.firstChild);
-    });
+    free.forEach(appendCard);
     if (sold.length) {
       var h = document.createElement('div');
       h.className = 'result-site';
       h.textContent = free.length ? 'Đã kín (' + sold.length + ' hạng phòng)' : 'Tất cả ' + sold.length + ' hạng phòng đã kín';
       listEl.appendChild(h);
-      sold.forEach(function (r) {
-        var w = document.createElement('div');
-        w.innerHTML = roomCardHtml(r);
-        listEl.appendChild(w.firstChild);
-      });
+      sold.forEach(appendCard);
     }
     bindBookButtons();
   }
@@ -409,6 +519,23 @@
     });
 
     if (form) form.addEventListener('submit', function (e) { e.preventDefault(); search(); });
+
+    // Đóng khung xem phòng: nút X, bấm nền, phím Esc
+    if (modal) {
+      document.getElementById('modalClose').addEventListener('click', closeModal);
+      modal.querySelectorAll('[data-close]').forEach(function (b) {
+        b.addEventListener('click', closeModal);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (modal.hidden || !mRoom) return;
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        var total = (mRoom.images && mRoom.images.length) || 0;
+        if (total < 2) return;
+        mSlide = (mSlide + (e.key === 'ArrowRight' ? 1 : -1) + total) % total;
+        paintSlide(mRoom);
+      });
+    }
 
     applyMode('day');
   }

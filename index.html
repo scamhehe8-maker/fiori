@@ -164,6 +164,42 @@ section{padding:90px 24px}
 .result-site{font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);font-weight:600;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid #eee}
 .result-site:first-child{margin-top:0}
 
+/* ROOM MODAL */
+.room-card[role=button]{cursor:pointer}
+.room-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.img-count{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.6);color:#fff;font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:12px;backdrop-filter:blur(6px)}
+.room-modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px}
+.room-modal[hidden]{display:none}
+.room-modal-backdrop{position:absolute;inset:0;background:rgba(18,59,74,.55);backdrop-filter:blur(4px);animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.room-modal-box{position:relative;background:#fff;border-radius:18px;max-width:860px;width:100%;max-height:90vh;overflow:auto;display:grid;grid-template-columns:1.15fr 1fr;box-shadow:0 30px 80px rgba(18,59,74,.35);animation:modalUp .35s cubic-bezier(.16,1,.3,1)}
+@keyframes modalUp{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.room-modal-x{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font-size:1rem;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15);transition:all .25s}
+.room-modal-x:hover{background:var(--gold);color:#fff;transform:rotate(90deg)}
+.room-modal-img{position:relative;background:var(--cream-2);min-height:320px;display:flex;align-items:center;justify-content:center;border-radius:18px 0 0 18px;overflow:hidden}
+.room-modal-img img{width:100%;height:100%;max-height:520px;object-fit:cover;display:block}
+.m-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:all .25s}
+.m-nav:hover{background:var(--gold);color:#fff}
+.m-prev{left:12px}
+.m-next{right:12px}
+.m-count{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:12px}
+.room-modal-body{padding:34px 32px;display:flex;flex-direction:column;justify-content:center}
+.room-modal-site{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.room-modal-body h3{font-size:1.6rem;margin-bottom:8px;line-height:1.25}
+.room-modal-cap{font-size:.88rem;color:var(--ink-soft);margin-bottom:20px}
+.room-modal-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid #eee;margin-bottom:14px}
+.room-modal-price{font-size:1.55rem;font-weight:700;color:var(--ink)}
+.room-modal-price .price-unit{font-size:.8rem;font-weight:400;color:var(--ink-soft)}
+.room-modal-avail{font-size:.88rem;font-weight:600}
+.room-modal-avail.in{color:var(--green)}
+.room-modal-avail.out{color:#9aa5a8}
+.room-modal-avail.unknown{color:#c2683a}
+.room-modal-dates{font-size:.84rem;color:var(--ink-soft);margin-bottom:22px}
+.room-modal-zalo{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--zalo);color:#fff;font-size:.95rem;font-weight:600;padding:14px 20px;border-radius:12px;transition:all .35s cubic-bezier(.16,1,.3,1)}
+.room-modal-zalo svg{width:20px;height:20px;fill:#fff}
+.room-modal-zalo:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,104,255,.35)}
+.room-modal-note{font-size:.76rem;color:var(--ink-soft);text-align:center;margin-top:12px}
+
 /* ROOMS PANEL */
 .rooms-panel{display:none;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:32px;margin-top:32px;border:1px solid #eee;animation:panelSlide .6s cubic-bezier(.16,1,.3,1)}
 .rooms-panel.open{display:block}
@@ -283,6 +319,15 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
   .float{right:14px;bottom:14px}
   .fbtn{width:50px;height:50px}
   .f-tip{display:none}
+  .room-modal{padding:0;align-items:flex-end}
+  .room-modal-box{grid-template-columns:1fr;border-radius:18px 18px 0 0;max-height:92vh}
+  .room-modal-img{border-radius:18px 18px 0 0;min-height:240px}
+  .room-modal-img img{max-height:300px}
+  .room-modal-body{padding:22px 20px 26px}
+  .room-modal-body h3{font-size:1.3rem}
+  .search-box{padding:16px}
+  .search-row{grid-template-columns:96px 1fr}
+  .search-tabs button{font-size:.78rem;padding:8px 2px}
 }
 </style>
 </head>
@@ -511,6 +556,30 @@ footer{background:var(--ink);color:rgba(255,255,255,.75);padding:60px 24px 30px}
   });
 })();
 </script>
+<!-- MODAL XEM PHÒNG -->
+<div class="room-modal" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="room-modal-backdrop" data-close></div>
+  <div class="room-modal-box">
+    <button class="room-modal-x" id="modalClose" aria-label="Đóng">✕</button>
+    <div class="room-modal-img" id="modalImg"></div>
+    <div class="room-modal-body">
+      <span class="room-modal-site" id="modalSite"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="room-modal-cap" id="modalCap"></p>
+      <div class="room-modal-row">
+        <div class="room-modal-price" id="modalPrice"></div>
+        <div class="room-modal-avail" id="modalAvail"></div>
+      </div>
+      <p class="room-modal-dates" id="modalDates"></p>
+      <a class="room-modal-zalo" id="modalZalo" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 48 48"><path d="M9 11h30v6L20 34h19v6H9v-6l19-17H9z"/></svg>
+        Liên hệ đặt phòng qua Zalo
+      </a>
+      <p class="room-modal-note">Nhắn Zalo để chủ nhà xác nhận phòng trống và giá chính xác.</p>
+    </div>
+  </div>
+</div>
+
 <script src="kiotviet.js"></script>
 </body>
 </html>

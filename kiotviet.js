@@ -244,9 +244,12 @@
       '<div class="room-card-right">' +
         (price ? '<div class="room-price">' + price + ' <span class="price-unit">' + p.unit + '</span></div>' : '') +
         '<div class="room-avail ' + availCls + '">' + availTxt + '</div>' +
-        (r.avail > 0
-          ? '<a class="room-book-btn" href="#">Đặt phòng</a>'
-          : '<span class="room-sold-out">Hết phòng</span>') +
+        '<div class="room-actions">' +
+          '<button type="button" class="room-detail-btn">Xem chi tiết</button>' +
+          (r.avail > 0
+            ? '<a class="room-book-btn" href="#">Đặt phòng</a>'
+            : '<span class="room-sold-out">Hết phòng</span>') +
+        '</div>' +
       '</div></div>';
   }
 
@@ -337,6 +340,15 @@
       });
       card.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(r); }
+      });
+    });
+
+    // Nút Xem chi tiết: mở thẳng khung xem ảnh phòng
+    listEl.querySelectorAll('.room-detail-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        openModal(shown[Number(btn.closest('.room-card').dataset.idx)]);
       });
     });
 

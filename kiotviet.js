@@ -68,30 +68,13 @@
     return s.replace(/\s*\/\s*/g, '/').replace(/\s+/g, '');
   }
 
-  // Album ảnh chụp thật do chủ nhà cung cấp, đặt trong thư mục rooms/<tên album>/.
-  // Khớp theo tên hạng phòng đã chuẩn hoá (bỏ dấu, khoảng trắng) vì KiotViet đặt tên
-  // không đồng nhất ("Mon La Maison" vs "MON LA MAISON ROOM").
-  var ALBUMS = { 'la-maison': 19, onyx: 10 };
-
-  function nameKey(s) {
-    return String(s || '')
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/đ/g, 'd')
-      .replace(/[^a-z0-9]+/g, '');
-  }
-
-  function albumOf(roomTitle) {
-    var t = nameKey(roomTitle);
-    var folder = Object.keys(ALBUMS).find(function (k) {
-      return t.indexOf(nameKey(k)) >= 0;
-    });
-    if (!folder) return [];
-    var out = [];
-    for (var i = 1; i <= ALBUMS[folder]; i++) {
-      out.push('rooms/' + folder + '/' + String(i).padStart(2, '0') + '.jpg');
-    }
-    return out;
+  // Ảnh phòng do chủ nhà cung cấp trên Google Drive, nạp từ rooms-data.js
+  // (window.MONFIORI_IMAGES: { "cơ sở|tên phòng": [url...] }).
+  // Phòng chưa có ảnh Drive thì rơi về ảnh KiotViet.
+  function albumOf(site, roomTitle) {
+    var data = window.MONFIORI_IMAGES;
+    if (!data) return [];
+    return data[site + '|' + roomTitle] || [];
   }
 
   function findSite(branchId, site) {
@@ -131,7 +114,7 @@
           maxAdult: rc.roomClassAttribute ? rc.roomClassAttribute.maxAdult : null,
           maxChild: rc.roomClassAttribute ? rc.roomClassAttribute.maxChildren : null,
           img: rc.productImages && rc.productImages.length ? rc.productImages[0].image : '',
-          images: albumOf(parts.title)
+          images: albumOf(b.name, parts.title)
         });
       });
       return out;
@@ -247,10 +230,12 @@
     else if (r.avail > 0) { availTxt = 'Còn ' + r.avail + ' phòng'; availCls = 'in'; }
     else { availTxt = 'Hết phòng'; availCls = 'out'; }
 
+    var photos = photosOf(r);
+    var cover = photos[0] || '';
     return '<div class="room-card" data-site="' + esc(r.site) + '" data-title="' + esc(r.title) + '" data-idx="' + r._i + '" role="button" tabindex="0">' +
-      (r.img
-        ? '<div class="room-card-img"><img src="' + esc(r.img) + '" alt="' + esc(r.title) + '" loading="lazy">' +
-          (r.images && r.images.length > 1 ? '<span class="img-count">' + r.images.length + ' ảnh</span>' : '') + '</div>'
+      (cover
+        ? '<div class="room-card-img"><img src="' + esc(cover) + '" alt="' + esc(r.title) + '" loading="lazy">' +
+          (photos.length > 1 ? '<span class="img-count">' + photos.length + ' ảnh</span>' : '') + '</div>'
         : '<div class="room-card-img room-card-img--none"></div>') +
       '<div class="room-card-info">' +
         '<h4>' + esc(r.title) + '</h4>' +
@@ -281,8 +266,13 @@
     return 'https://zalo.me/' + ZALO + '?text=' + encodeURIComponent(msg);
   }
 
+  // Ảnh của một phòng: ưu tiên album Drive, không có thì dùng ảnh KiotViet.
+  function photosOf(r) {
+    return r.images && r.images.length ? r.images : (r.img ? [r.img] : []);
+  }
+
   function paintSlide(r) {
-    var imgs = r.images && r.images.length ? r.images : (r.img ? [r.img] : []);
+    var imgs = photosOf(r);
     var box = document.getElementById('modalImg');
     if (!imgs.length) { box.innerHTML = ''; return; }
     var total = imgs.length;

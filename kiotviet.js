@@ -230,10 +230,11 @@
     else if (r.avail > 0) { availTxt = 'Còn ' + r.avail + ' phòng'; availCls = 'in'; }
     else { availTxt = 'Hết phòng'; availCls = 'out'; }
 
-    // Ảnh bìa trên thẻ giữ ảnh KiotViet như cũ; album Drive chỉ dùng trong khung xem phòng.
+    // Ảnh bìa ưu tiên ảnh KiotViet như cũ; phòng nào KiotViet không có ảnh thì mới lấy ảnh Drive.
+    var cover = r.img || (r.images && r.images[0]) || '';
     return '<div class="room-card" data-site="' + esc(r.site) + '" data-title="' + esc(r.title) + '" data-idx="' + r._i + '" role="button" tabindex="0">' +
-      (r.img
-        ? '<div class="room-card-img"><img src="' + esc(r.img) + '" alt="' + esc(r.title) + '" loading="lazy"></div>'
+      (cover
+        ? '<div class="room-card-img"><img src="' + esc(cover) + '" alt="' + esc(r.title) + '" loading="lazy"></div>'
         : '<div class="room-card-img room-card-img--none"></div>') +
       '<div class="room-card-info">' +
         '<h4>' + esc(r.title) + '</h4>' +
